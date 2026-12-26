@@ -196,7 +196,7 @@ class YoutubeDownloaderApp:
         self.status_text = tk.StringVar(value="Ready.")
 
         # Quality options
-        self.video_quality_options = ["Best available", "2160p (4K)", "1440p (2K)", "1080p", "720p", "480p", "360p"]
+        self.video_quality_options = ["Best (H.264, up to 1080p)", "2160p (4K, not for Premiere)", "1440p (2K, not for Premiere)", "1080p", "720p", "480p", "360p"]
         self.audio_quality_options = ["320 kbps", "256 kbps", "192 kbps", "128 kbps", "96 kbps"]
         self.video_quality = tk.StringVar(value=self.video_quality_options[0])
         self.audio_quality = tk.StringVar(value=self.audio_quality_options[0])
@@ -355,7 +355,7 @@ class YoutubeDownloaderApp:
 
         self.video_quality_menu = ttk.Combobox(
             parent, textvariable=self.video_quality, values=self.video_quality_options,
-            state="readonly", width=20,
+            state="readonly", width=30,
         )
         self.audio_quality_menu = ttk.Combobox(
             parent, textvariable=self.audio_quality, values=self.audio_quality_options,
@@ -545,17 +545,14 @@ class YoutubeDownloaderApp:
         else:
             digits = self.video_quality.get().split("p")[0]
             max_height = int(digits) if digits.isdigit() else None
-            if is_instagram:
-                # Reels are vertical: "res" measures the shorter side
-                sort = f"res:{max_height},vcodec:h264" if max_height else "vcodec:h264"
-                cmd += ["-f", "bestvideo+bestaudio/best", "-S", sort]
-            elif max_height:
-                cmd += ["-f", (
-                    f"bestvideo[height<={max_height}][ext=mp4]+bestaudio[ext=m4a]"
-                    f"/best[height<={max_height}][ext=mp4]/best[height<={max_height}]"
-                )]
+            res = f"res:{max_height}" if max_height else "res"
+            if max_height and max_height > 1080:
+                # Above 1080p YouTube only offers AV1/VP9
+                sort = f"{res},acodec:aac"
             else:
-                cmd += ["-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"]
+                # H.264 first, so editors such as Premiere can open the file
+                sort = f"vcodec:h264,{res},acodec:aac"
+            cmd += ["-f", "bv*+ba/b", "-S", sort]
             cmd += ["--merge-output-format", "mp4"]
 
         return cmd + ["--", url]
