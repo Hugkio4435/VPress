@@ -2,7 +2,6 @@
 __pycache__/
 *.py[cod]
 *$py.class
-*.pyc
 
 # Virtual environments
 venv/
@@ -14,14 +13,28 @@ build/
 dist/
 *.spec
 
+# Bundled tools and release archives (published in Releases, not in the repository)
+*.exe
+*.zip
+*.7z
+
+# Downloads and compression output from testing
+*.mp4
+*.mp3
+*.mkv
+*.webm
+*.m4a
+*.part
+*.ytdl
+*-0.log
+*.log.mbtree
+
 # IDE / Editor
+.vs/
 .vscode/
 .idea/
 *.suo
 *.user
-
-# Visual Studio
-.vs/
 *.sln.docstates
 
 # OS files
