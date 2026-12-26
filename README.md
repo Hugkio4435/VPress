@@ -1,94 +1,89 @@
-[README.md](https://github.com/user-attachments/files/32305861/README.md)
-# YT Converter
+# VPress
 
-A lightweight, local desktop application for downloading and converting YouTube videos to **MP4** (video) or **MP3** (audio) — built with Python and a clean dark-mode interface.
+A dark-mode Windows app to **download videos from YouTube and Instagram** and to **compress videos** stored on your computer. No installation and no Python required.
 
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
-![Python](https://img.shields.io/badge/python-3.13-yellow)
+![Python](https://img.shields.io/badge/built%20with-Python-yellow)
 
 ---
 
 ## ✨ Features
 
-- 🎬 **Video (MP4)** or 🎵 **Audio (MP3)** downloads from a single YouTube link
-- 🎚️ Adjustable **video quality** (up to 4K) and **audio bitrate** (up to 320 kbps)
-- 🌙 Custom **dark-mode** interface
-- 📂 Choose your own destination folder
-- 📊 Live progress bar during download
-- 🔄 One-click **yt-dlp updater** built into the app — no need to open a terminal when YouTube changes break older versions
-- 🚫 Single-video downloads only (playlists are never downloaded by accident)
-- 📦 Packaged as a standalone **.exe** — no Python installation required to run it
+### ⬇️ Download
+- YouTube videos and public Instagram reels
+- Save as **MP4** (video) or **MP3** (audio)
+- Choose the video quality (up to 4K, when available) or the audio bitrate (up to 320 kbps)
+- Downloads a single video from YouTube links, not the whole playlist
+- **Update yt-dlp** button to get the latest fixes without waiting for a new release
 
----
-
-
-## 🛠️ Built With
-
-- [Python 3.13](https://www.python.org/)
-- [Tkinter](https://docs.python.org/3/library/tkinter.html) — GUI framework
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — YouTube download engine
-- [FFmpeg](https://ffmpeg.org/) — audio/video processing
-- [PyInstaller](https://pyinstaller.org/) — packaging into a standalone executable
+### 🗜️ Compress
+- Works with MP4, MKV, MOV, AVI, WebM and more
+- **By quality level:** Light, Balanced or Strong, with an optional maximum resolution
+- **By target size:** type the size in MB and VPress picks the best resolution for it
+- Your original file is never modified
 
 ---
 
 ## 🚀 Getting Started
 
-### Option 1 — Run the compiled app (recommended)
+1. Download the latest archive from the [Releases](../../releases/latest) page
+2. Extract **everything** to a normal folder, such as your Desktop (avoid `Program Files`)
+3. Run `VPress.exe`
 
-1. Download the latest `.exe` from the [Releases](../../releases) page
-2. Make sure [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) is installed and added to your system PATH
-3. Run the `.exe` — no installation needed
+The folder must contain these files side by side:
 
-### Option 2 — Run from source
+| File | Purpose |
+|---|---|
+| `VPress.exe` | The app |
+| `yt-dlp.exe` | Downloads the videos |
+| `qjs.exe` | JavaScript engine needed for YouTube |
+| `ffmpeg.exe` | Converts and compresses audio and video |
 
-**Requirements:**
-- Python 3.13+
-- FFmpeg installed and available on your system PATH
+---
 
-**Steps:**
+## 🩹 Troubleshooting
+
+| Problem | What to try |
+|---|---|
+| A download suddenly fails | Click **Update yt-dlp** and try again |
+| `yt-dlp not found` or `FFmpeg not found` | Extract the whole archive and keep all files together |
+| Instagram asks for a login | Only public posts are supported. Wait a few minutes and retry |
+
+YouTube and Instagram change often, so downloads may stop working until yt-dlp releases a fix. Compression runs entirely on your computer.
+
+---
+
+## 🛠️ Run from Source
+
+Requires Python 3 and FFmpeg (next to the script or on your PATH). YouTube downloads also need `qjs.exe` next to the script, or Deno.
 
 ```bash
-# Clone the repository
-git clone https://github.com/Hugkio4435/Youtube_Converter.git
-cd Youtube_Converter
-
-# Install dependencies
-pip install yt-dlp
-
-# Run the app
+pip install -r requirements.txt
 python main.py
 ```
 
----
-
-## 📖 Usage
-
-1. Paste a YouTube video link into the input field
-2. Choose **MP4** (video) or **MP3** (audio)
-3. Select your preferred quality
-4. Choose a destination folder
-5. Click **Download**
-
-If a download fails with an error like `HTTP 403: Forbidden`, click **⟳ Update yt-dlp** — YouTube frequently changes its systems, and this usually resolves the issue instantly.
-
----
-
-## 📦 Building the Executable
-
-To package the app into a standalone `.exe` yourself:
+### Build the executable
 
 ```bash
 pip install pyinstaller
-python -m PyInstaller --onefile --windowed --name YoutubeConverter youtubeconverter.py
+python -m PyInstaller --onefile --windowed --icon logo.ico --add-data "logo.ico;." --name VPress main.py
 ```
 
-The compiled executable will be created inside the generated `dist/` folder.
+The executable is created in the `dist/` folder.
+
+---
+
+## 🙏 Built With
+
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp)
+- [FFmpeg](https://ffmpeg.org/)
+- [QuickJS-NG](https://github.com/quickjs-ng/quickjs)
+- [Tkinter](https://docs.python.org/3/library/tkinter.html) and [PyInstaller](https://pyinstaller.org/)
+
+The bundled third-party tools are distributed under their own licenses.
 
 ---
 
 ## ⚠️ Disclaimer
 
-This tool is intended for **personal, local use only** (e.g. archiving your own content or downloading material you have the rights to). Downloading copyrighted content from YouTube may violate YouTube's [Terms of Service](https://www.youtube.com/t/terms). Use responsibly and at your own risk.
-
----
+For personal use only. Only download content you own or have permission to use. Downloading from YouTube or Instagram may violate their terms of service.
